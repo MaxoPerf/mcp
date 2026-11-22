@@ -37,7 +37,7 @@ It's a **remote, hosted** server — nothing to install or run. Add this to your
 }
 ```
 
-Your key is validated on every call by the real platform (auth, tenancy, OpenFGA, audit) — the server stores nothing and adds no new trust boundary. Revoke the key, access dies instantly. Send the header `X-MaxoPerf-MCP-Mode: read-only` for a look-but-don't-touch session (write tools hidden).
+Your key is validated on every call by the real platform (auth, tenancy, OpenFGA, audit) — the server stores nothing and adds no new trust boundary. Revoke the key, access dies instantly. Send the header `X-MCP-Read-Only: true` for a look-but-don't-touch session (every write tool refuses with `READ_ONLY_MODE`, and `cancel_run` is not listed at all).
 
 ## Install (pick your client)
 
@@ -58,7 +58,7 @@ claude mcp add --transport http maxoperf https://app.maxoperf.com/mcp \
 
 ## Tools
 
-29 curated tools. Reads default to `response_format: "concise"` (pass `"detailed"` for the full payload); write tools require a non-read-only session, and `cancel_run` is hidden in read-only mode.
+Curated, task-oriented tools — **`tools/list` on the live server is the source of truth**, because the catalog is session-dependent (`cancel_run` is hidden in read-only mode, and `web_search` self-disables when its provider keys are absent), so no fixed number here would stay true. Reads default to `response_format: "concise"` (pass `"detailed"` for the full payload); write tools require a non-read-only session.
 
 **Context & tenancy**
 - `whoami` — Resolve the account + default workspace behind your API key
@@ -85,6 +85,15 @@ claude mcp add --transport http maxoperf https://app.maxoperf.com/mcp \
 - `cancel_run` — Cancel a run (destructive; hidden in read-only)
 - `rerun_run` — Re-run from a snapshot or the current test
 - `add_runners` — Scale a live run up at existing locations
+
+**Live controls — steer a run while it is running**
+- `get_live_controls` — What this run lets you change right now, per control kind (call it first)
+- `set_live_virtual_users` — Change the fleet-wide virtual-user total mid-run
+- `set_live_throughput` — Cap requests/second fleet-wide (`0` = unlimited, not "stop")
+- `set_live_properties` — Set engine properties every runner in scope receives
+- `set_live_config_files` — Drop data files a cooperating script reads
+- `pause_run` / `resume_run` — Stop generating load without ending the run, then resume where it was
+- `get_live_control_history` — The change timeline, with per-runner acknowledgements
 
 **Results**
 - `get_run_results` — KPI overview: throughput, latency percentiles, error rate
