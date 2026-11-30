@@ -8,7 +8,9 @@
   },
   "homepage": "https://maxoperf.com",
   "repository": "https://github.com/MaxoPerf/mcp",
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "Apache-2.0",
+  "icon": ".claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://maxoperf.com/legal/privacy/",
   "keywords": [
     "load-testing",
     "performance-testing",

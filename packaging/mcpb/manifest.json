@@ -18,7 +18,7 @@
     "url": "https://github.com/maxoperf/mcp"
   },
   "keywords": ["load-testing", "performance-testing", "browser-testing", "observability"],
-  "license": "SEE LICENSE IN LICENSE",
+  "license": "Apache-2.0",
   "user_config": {
     "api_key": {
       "type": "string",
