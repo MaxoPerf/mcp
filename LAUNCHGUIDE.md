@@ -19,7 +19,7 @@ Load testing, Stress testing, Soak testing, Browser testing, API testing, CI/CD 
 ## Features
 - A curated, task-oriented tool catalog covering the full loop: projects, tests, file uploads, runs, live controls, results, and diagnostics (`tools/list` on the live server is the source of truth — the catalog is session-dependent, so no fixed number here would stay true)
 - Launch and scale load/browser runs on MaxoPerf's managed cloud runners — up to hundreds of thousands of virtual users
-- Every engine supported: k6, JMeter, Playwright, Selenium, Gatling, Locust, and more (Taurus-backed)
+- Every engine supported: k6, JMeter, Playwright, Selenium, Gatling, Locust, and more (MiniPerf-backed)
 - Live run control: start, poll status, scale runners mid-run, cancel, rerun — plus mid-run steering of virtual users, request rate, properties, config files and pause/resume, each recorded with per-runner acknowledgements
 - Rich results: latency percentiles (p50/p90/p95/p99), throughput, error rates, and time-series metrics
 - **Root-cause analysis**: correlates error bodies + status codes, engine logs, and runner health to explain *why* a run failed — app error vs. failed SLO vs. under-provisioned load vs. flaky dependency
@@ -38,7 +38,7 @@ Load testing, Stress testing, Soak testing, Browser testing, API testing, CI/CD 
 - Tool: `call_platform_api` — Reach any public MaxoPerf endpoint the curated tools don't cover (secrets, environments, schedules); admin/internal paths are always blocked.
 
 ## Tags
-load-testing, performance-testing, stress-testing, browser-testing, api-testing, k6, jmeter, playwright, selenium, gatling, locust, taurus, ci-cd, sre, observability, cloud-runners, anomaly-detection, root-cause-analysis
+load-testing, performance-testing, stress-testing, browser-testing, api-testing, k6, jmeter, playwright, selenium, gatling, locust, miniperf, ci-cd, sre, observability, cloud-runners, anomaly-detection, root-cause-analysis
 
 ## Documentation URL
 https://github.com/MaxoPerf/mcp
