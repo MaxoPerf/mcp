@@ -58,7 +58,7 @@ claude mcp add --transport http maxoperf https://app.maxoperf.com/mcp \
 
 ## Tools
 
-Curated, task-oriented tools — **`tools/list` on the live server is the source of truth**, because the catalog is session-dependent (`cancel_run` is hidden in read-only mode, and `web_search` self-disables when its provider keys are absent), so no fixed number here would stay true. Reads default to `response_format: "concise"` (pass `"detailed"` for the full payload); write tools require a non-read-only session.
+Curated, task-oriented tools — **`tools/list` on the live server is the source of truth**, because the catalog is session-dependent (`cancel_run` is hidden in read-only mode), so no fixed number here would stay true. Reads default to `response_format: "concise"` (pass `"detailed"` for the full payload); write tools require a non-read-only session.
 
 **Context & tenancy**
 - `whoami` — Resolve the account + default workspace behind your API key
